@@ -1,0 +1,65 @@
+# أدوات صغيرة · Small tools
+
+مجموعة أدوات بنيتها لنفسي ولشغلي. كل أداة هنا ظاهرة بشكلها ومحتواها، من غير كود.
+
+| الأداة | بتعمل إيه | الحالة |
+|---|---|---|
+| النشر على صفحة فيسبوك | قائمة بوستات، مراجعة وموافقة، نشر وجدولة على الصفحة | شغالة |
+| معايرة الملعب | تعاير ملعب كورة من الموبايل بأربع دوسات، والبرنامج يستخدم المعايرة دي على كل فيديو جاي من الملعب | نسخة أولى شغالة |
+| ملاحظات العميل على الفيديو | العميل يعلّق على الفيديو في الثانية بتاعتها ويوافق أو يطلب تعديل | خطة |
+
+---
+
+## ١) أداة النشر على فيسبوك
+
+بوستات بتتحط في قائمة، كل بوست بيتشاف ويتوافق عليه الأول، وبعد كده ينشر على الصفحة من خلال Graph API الرسمي أو يتجدول لميعاد.
+
+- النشر مش بيحصل لوحده: زرار «انشر على الصفحة» بيظهر بعد الموافقة بس، والجدولة كمان مش بتشتغل قبلها.
+- سجل نشر فيه كل محاولة بالوقت والنتيجة ورقم البوست، ومكتوب إذا كانت من الزرار ولا من الجدولة.
+- حالة الأداة (القائمة والسجل) بتتخزن في ملف JSON في ريبو، فمش بتضيع لو الاستضافة نامت أو عملت إعادة تشغيل.
+- الأداة مقفولة بباسورد، وتوكن الصفحة بيتدخل من الواجهة مش من الكود.
+
+<p align="center"><img src="images/fb-queue.png" width="470" alt="قائمة الانتظار"></p>
+
+<p align="center"><img src="images/fb-summary.png" width="520" alt="ملخص النشر"></p>
+
+<p align="center"><img src="images/fb-log.png" width="620" alt="سجل النشر"></p>
+
+## ٢) معايرة الملعب
+
+أداة على الموبايل بتعاير ملعب كورة مرة واحدة، والبرنامج بيستخدم المعايرة دي لوحده على كل فيديو جاي من الملعب ده.
+
+الخطوات: تشوف العميل عايز يشوف إيه، تختار الكادر بالأرقام على مقاس الملعب، تركّب الكاميرا، تفحص إن مفيش حاجة بينها وبين الملعب، وبعدين أربع دوسات على نقط الملعب.
+
+- الحساب حقيقي وبيتم على الموبايل نفسه: الهوموجرافي من الأربع نقط، وخطأ الدوس محسوب بمحاكاة ٦٠ محاولة، والتغطية بتتحسب من الكادر الفعلي.
+- لو النقط مش متطابقة أو التغطية أقل من ١٠٪، مفيش حفظ ومفيش أرقام.
+- كل ملعب بسجله، والزيارة التانية بتقارن الصورة بالمرجع وتقول «الكادر زي ما هو» في ثواني.
+- ملف واحد بيفتح في كروم على الموبايل، بيشتغل من غير نت، وبيحفظ على الجهاز.
+
+اللي لسه مش حقيقي، ويتقال صريح: مفيش تتبع لاعبين (الأداة بتعاير بس)، والكاميرا الحية اتجربت على محاكي مش على موبايل حقيقي، وتشويه العدسة مش متصلحح.
+
+<p align="center"><img src="images/calib-screens-1.png" width="520" alt="شاشات المعايرة"></p>
+
+<p align="center"><img src="images/calib-program.png" width="680" alt="شاشات البرنامج"></p>
+
+## ٣) ملاحظات العميل على الفيديو
+
+لسه على الورق. الفكرة: لينك واحد للعميل، كل ملاحظة ملزوقة في الثانية بتاعتها على شريط التوقيت، وزرارين «موافق» و«محتاج تعديل» والقرار بيتسجل بالوقت، عشان محدش يقول «النسخة القديمة كانت أحسن» بعد أسبوع.
+
+---
+
+# Small tools (English)
+
+Small tools I built for my own work. Each one is shown here by what it looks like and what it does, with no code.
+
+| Tool | What it does | Status |
+|---|---|---|
+| Facebook page publisher | A queue of posts, review and approval, then publish or schedule to the page | Working |
+| Pitch calibration | Calibrate a football pitch from a phone with four taps, and the program reuses that calibration for every video from that pitch | First working version |
+| Client video notes | The client comments on a video at the exact second and approves or asks for changes | Plan |
+
+**Facebook page publisher.** Posts go into a queue, each one is reviewed and approved, then published to the page through the official Graph API or scheduled. Publishing never happens on its own: the publish button only appears after approval, and scheduling is blocked until then too. Every publish attempt is logged with time, result and post ID. The tool's state lives in a JSON file inside a repository, so a hosting restart does not lose the queue. The tool is password locked, and the page token is entered through the UI, never stored in code.
+
+**Pitch calibration.** One calibration per pitch, done on a phone, then reused automatically for every video from that pitch. The flow: what the client wants to see, choose the camera position using real numbers for that pitch size, mount the camera, check that nothing blocks the view, then four taps on pitch points. The homography and the tap-error estimate are computed on the phone, coverage is computed from the actual frame, and a calibration is rejected if the points do not agree or coverage is under 10%. Each pitch keeps its own record, and a later visit compares the current frame to the reference and reports that the framing is unchanged. It is a single HTML file that runs offline in mobile Chrome. What is not real yet: no player tracking (calibration only), the live camera was tested on a simulator rather than a real phone, and lens distortion is not corrected.
+
+**Client video notes.** Still a plan: one link for the client, each note pinned to its second on the timeline, and an approve / needs-changes decision recorded with a timestamp.
