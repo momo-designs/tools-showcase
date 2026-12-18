@@ -2,6 +2,8 @@
 
 مجموعة أدوات بنيتها لنفسي ولشغلي. كل أداة هنا ظاهرة بشكلها ومحتواها، من غير كود.
 
+الريبو ده **صور وشاشات بس**: مفيش كود هنا، والكود في ريبوهات خاصة. الحالة اللي تحت مأخوذة من الريبو اللي فيه الكود، وآخر مراجعة لها ١٨ ديسمبر ٢٠٢٦. فهرس الأدوات كلها في [tools](https://github.com/momo-designs/tools).
+
 | الأداة | بتعمل إيه | الحالة |
 |---|---|---|
 | النشر على صفحة فيسبوك | قائمة بوستات، مراجعة وموافقة، نشر وجدولة على الصفحة | شغالة |
@@ -62,4 +64,8 @@ Small tools I built for my own work. Each one is shown here by what it looks lik
 
 **Pitch calibration.** One calibration per pitch, done on a phone, then reused automatically for every video from that pitch. The flow: what the client wants to see, choose the camera position using real numbers for that pitch size, mount the camera, check that nothing blocks the view, then four taps on pitch points. The homography and the tap-error estimate are computed on the phone, coverage is computed from the actual frame, and a calibration is rejected if the points do not agree or coverage is under 10%. Each pitch keeps its own record, and a later visit compares the current frame to the reference and reports that the framing is unchanged. It is a single HTML file that runs offline in mobile Chrome. What is not real yet: no player tracking (calibration only), the live camera was tested on a simulator rather than a real phone, and lens distortion is not corrected.
 
-**Client video notes.** Still a plan: one link for the client, each note pinned to its second on the timeline, and an approve / needs-changes decision recorded with a timestamp.
+**Client video notes.** Still a plan: one link for the client, each note pinned to its second on the timeline, and an approve / needs-changes decision recorded with a timestamp. There is no code for it yet.
+
+---
+
+Screens only. No source code in this repository; the code lives in private repositories. Statuses last checked 18 December 2026.
