@@ -2,13 +2,13 @@
 
 مجموعة أدوات بنيتها لنفسي ولشغلي. كل أداة هنا ظاهرة بشكلها ومحتواها، من غير كود.
 
-الريبو ده **صور وشاشات بس**: مفيش كود هنا، والكود في ريبوهات خاصة. الحالة اللي تحت مأخوذة من الريبو اللي فيه الكود، وآخر مراجعة لها ١٨ ديسمبر ٢٠٢٦. فهرس الأدوات كلها في [tools](https://github.com/momo-designs/tools).
+السجل ده **صور وشاشات بس**: مفيش كود هنا، والكود في ريبوهات خاصة. الحالة اللي تحت مأخوذة من الريبو اللي فيه الكود، وآخر مراجعة لها ١٩ ديسمبر ٢٠٢٦. فهرس الأدوات كلها في [tools](https://github.com/momo-designs/tools).
 
 | الأداة | بتعمل إيه | الحالة |
 |---|---|---|
 | النشر على صفحة فيسبوك | قائمة بوستات، مراجعة وموافقة، نشر وجدولة على الصفحة | شغالة |
 | معايرة الملعب | تعاير ملعب كورة من الموبايل بأربع دوسات، والبرنامج يستخدم المعايرة دي على كل فيديو جاي من الملعب | نسخة أولى شغالة |
-| ملاحظات العميل على الفيديو | العميل يعلّق على الفيديو في الثانية بتاعتها ويوافق أو يطلب تعديل | خطة |
+| ملاحظات العميل على الفيديو | العميل يعلّق على الفيديو في الثانية بتاعتها ويوافق أو يطلب تعديل | شغالة — النسخة الأولى اسمها Timecode (ريبو خاص) |
 
 ---
 
@@ -44,9 +44,11 @@
 
 <p align="center"><img src="images/calib-program.png" width="680" alt="شاشات البرنامج"></p>
 
-## ٣) ملاحظات العميل على الفيديو
+## ٣) ملاحظات العميل على الفيديو (Timecode)
 
-لسه على الورق. الفكرة: لينك واحد للعميل، كل ملاحظة ملزوقة في الثانية بتاعتها على شريط التوقيت، وزرارين «موافق» و«محتاج تعديل» والقرار بيتسجل بالوقت، عشان محدش يقول «النسخة القديمة كانت أحسن» بعد أسبوع.
+اتبنت ١٨ ديسمبر ٢٠٢٦ في ريبو `timecode` (خاص) واسمها **Timecode**. ملف HTML واحد بيتبعت للعميل، بيشتغل من الموبايل من غير نت ولا سيرفر: العميل يفتح الفيديو من جهازه، يوقف عند الثانية ويكتب الملاحظة، وكل ملاحظة بتفضل مربوطة بالتوقيت. يصدّر CSV أو نص ويرجّعهولك، وإنت بتستورده عندك على نفس الفيديو، مع منع التكرار.
+
+اللي مش موجود فيها، ويتقال صريح: مفيش لينك ولا مزامنة ولا موافقة موثقة — الموافقة اللي ليها معنى محتاجة سيرفر بيسجّل مين ضغط إمتى. الشاشات في الريبو نفسه.
 
 ---
 
@@ -58,14 +60,15 @@ Small tools I built for my own work. Each one is shown here by what it looks lik
 |---|---|---|
 | Facebook page publisher | A queue of posts, review and approval, then publish or schedule to the page | Working |
 | Pitch calibration | Calibrate a football pitch from a phone with four taps, and the program reuses that calibration for every video from that pitch | First working version |
-| Client video notes | The client comments on a video at the exact second and approves or asks for changes | Plan |
+| Client video notes | The client comments on a video at the exact second and approves or asks for changes | Working, first version (Timecode, private repo) |
 
 **Facebook page publisher.** Posts go into a queue, each one is reviewed and approved, then published to the page through the official Graph API or scheduled. Publishing never happens on its own: the publish button only appears after approval, and scheduling is blocked until then too. Every publish attempt is logged with time, result and post ID. The tool's state lives in a JSON file inside a repository, so a hosting restart does not lose the queue. The tool is password locked, and the page token is entered through the UI, never stored in code.
 
 **Pitch calibration.** One calibration per pitch, done on a phone, then reused automatically for every video from that pitch. The flow: what the client wants to see, choose the camera position using real numbers for that pitch size, mount the camera, check that nothing blocks the view, then four taps on pitch points. The homography and the tap-error estimate are computed on the phone, coverage is computed from the actual frame, and a calibration is rejected if the points do not agree or coverage is under 10%. Each pitch keeps its own record, and a later visit compares the current frame to the reference and reports that the framing is unchanged. It is a single HTML file that runs offline in mobile Chrome. What is not real yet: no player tracking (calibration only), the live camera was tested on a simulator rather than a real phone, and lens distortion is not corrected.
 
-**Client video notes.** Still a plan: one link for the client, each note pinned to its second on the timeline, and an approve / needs-changes decision recorded with a timestamp. There is no code for it yet.
+**Client video notes (Timecode).** Built on 18 December 2026 in the private `timecode` repository: one HTML file sent to the client, working from the phone with no network and no server. The client opens the video from their own device, pauses at the second and writes the note, and every note stays pinned to its second. They export CSV or text and send it back, and you import it on the same video, with duplicates blocked. Not there yet: no link, no sync, and no signed approval — an approval that means anything needs a server that records who pressed it and when. Screens are in the repository.
 
 ---
 
-Screens only. No source code in this repository; the code lives in private repositories. Statuses last checked 18 December 2026.
+Screens only. No source code in this repository; the code lives in private repositories. Statuses last checked 19 December 2026.
+
